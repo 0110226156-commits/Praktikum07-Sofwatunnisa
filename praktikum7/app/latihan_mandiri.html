@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Form Penilaian Mahasiswa</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #fdc8e7;
+      padding: 40px;
+    }
+    .container {
+      background: rgb(249, 157, 204);
+      padding: 20px;
+      width: 350px;
+      margin: auto;
+      border-radius: 8px;
+      border: 1px solid #da86f8;
+    }
+    h2 {
+      text-align: center;
+    }
+    input {
+      width: 93%;
+      padding: 8px;
+      margin-top: 5px;
+      margin-bottom: 15px;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background-color: #e79efd;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    #hasil {
+      margin-top: 15px;
+      font-weight: bold;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Form Penilaian Mahasiswa</h2>
+
+    <label>Nama Mahasiswa</label>
+    <input type="text" id="nama" placeholder="Masukkan nama">
+
+    <label>Nilai (0 - 100)</label>
+    <input type="number" id="nilai" placeholder="Masukkan nilai">
+
+    <button id="btnProses">Proses Nilai</button>
+
+    <p id="hasil"></p>
+  </div>
+
+  <script>
+    function cekStatus(nilai) {
+      if (nilai >= 60) {
+        return "Lulus";
+      } else {
+        return "Tidak Lulus";
+      }
+    }
+
+    function prosesData() {
+      const nama = document.getElementById("nama").value.trim();
+      const inputNilai = document.getElementById("nilai").value.trim();
+      const teksHasil = document.getElementById("hasil");
+
+      if (nama === "") {
+        teksHasil.textContent = "Nama wajib diisi!";
+        teksHasil.style.color = "red";
+        return;
+      }
+
+      if (inputNilai === "") {
+        teksHasil.textContent = "Nilai wajib diisi!";
+        teksHasil.style.color = "red";
+        return;
+      }
+
+      const nilai = Number(inputNilai);
+
+      if (nilai < 0 || nilai > 100) {
+        teksHasil.textContent = "Nilai harus 0 - 100!";
+        teksHasil.style.color = "red";
+        return;
+      }
+
+      const status = cekStatus(nilai);
+      teksHasil.textContent = nama + " - " + nilai + " - " + status;
+      teksHasil.style.color = status === "Lulus" ? "blue" : "red";
+    }
+
+    document.getElementById("btnProses").addEventListener("click", prosesData);
+  </script>
+
+</body>
+</html>
